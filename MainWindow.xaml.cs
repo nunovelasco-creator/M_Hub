@@ -13,7 +13,9 @@ public partial class MainWindow : Window
  readonly HttpClient http=new(){Timeout=TimeSpan.FromSeconds(25)};
  record Vehicle(string Name,string Host,string User,string Platform,string Key);
  record Release(string Label,string Url);
- public MainWindow(){InitializeComponent();Directory.CreateDirectory(data);http.DefaultRequestHeaders.UserAgent.ParseAdd("M-Hub/0.1.0");try{var p=Path.Combine(data,"profile.json");if(File.Exists(p)&&JsonSerializer.Deserialize<Vehicle>(File.ReadAllText(p)) is {} v){Profile.Text=v.Name;Host.Text=v.Host;User.Text=v.User;Key.Text=v.Key;Platform.SelectedIndex=v.Platform=="ID7"?0:v.Platform=="ID8"?1:2;}}catch(Exception e){Write(e.Message);}}
+ bool refreshing;
+ readonly System.Windows.Threading.DispatcherTimer refreshTimer=new(){Interval=TimeSpan.FromMinutes(15)};
+ public MainWindow(){InitializeComponent();Directory.CreateDirectory(data);http.DefaultRequestHeaders.UserAgent.ParseAdd("M-Hub/0.1.0");try{var p=Path.Combine(data,"profile.json");if(File.Exists(p)&&JsonSerializer.Deserialize<Vehicle>(File.ReadAllText(p)) is {} v){Profile.Text=v.Name;Host.Text=v.Host;User.Text=v.User;Key.Text=v.Key;Platform.SelectedIndex=v.Platform=="ID7"?0:v.Platform=="ID8"?1:2;}}catch(Exception e){Write(e.Message);} Loaded+=async (_,_)=>{await RefreshCatalog();refreshTimer.Start();};refreshTimer.Tick+=async (_,_)=>await RefreshCatalog();Closed+=(_,_)=>refreshTimer.Stop();}
  void Write(string s){Log.AppendText($"[{DateTime.Now:HH:mm:ss}] {s}\n");Log.ScrollToEnd();}
  static Process Start(string exe,params string[] args){var p=new ProcessStartInfo(exe){UseShellExecute=false};foreach(var a in args)p.ArgumentList.Add(a);return Process.Start(p)??throw new InvalidOperationException("Falha ao iniciar processo");}
  static string OpenSsh(string exe)=>Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.System),"OpenSSH",exe);
@@ -22,7 +24,20 @@ public partial class MainWindow : Window
  Vehicle Current()=>new(Profile.Text.Trim(),Host.Text.Trim(),User.Text.Trim(),(Platform.SelectedItem as ComboBoxItem)?.Content?.ToString()??"Desconhecida",Key.Text);
  void Save(object sender,RoutedEventArgs e){try{File.WriteAllText(Path.Combine(data,"profile.json"),JsonSerializer.Serialize(Current(),new JsonSerializerOptions{WriteIndented=true}));Write("Perfil guardado (sem conteúdo da chave privada).");}catch(Exception ex){Write(ex.Message);}}
  void Connect(object sender,RoutedEventArgs e){try{var v=Current();if(!Regex.IsMatch(v.Host,@"^[A-Za-z0-9][A-Za-z0-9.:-]*$")||!Regex.IsMatch(v.User,@"^[A-Za-z0-9_][A-Za-z0-9_.-]*$")||!File.Exists(v.Key))throw new InvalidOperationException("Verifique endereço, utilizador e chave.");Start(OpenSsh("ssh.exe"),"-o","StrictHostKeyChecking=ask","-o","IdentitiesOnly=yes","-i",v.Key,"-l",v.User,"--",v.Host);Write("Sessão iniciada; confirme a fingerprint por um canal independente.");}catch(Exception ex){Write(ex.Message);}}
- async void Fetch(object sender,RoutedEventArgs e){try{var r=Repo.Text.Trim();if(!Regex.IsMatch(r,@"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"))throw new InvalidOperationException("Formato proprietário/nome inválido.");using var response=await http.GetAsync("https://api.github.com/repos/"+r+"/releases?per_page=30");response.EnsureSuccessStatusCode();using var doc=JsonDocument.Parse(await response.Content.ReadAsStringAsync());var list=new List<Release>();foreach(var x in doc.RootElement.EnumerateArray()){var tag=x.GetProperty("tag_name").GetString()??"?";var url=x.GetProperty("html_url").GetString()??"";if(Uri.TryCreate(url,UriKind.Absolute,out var u)&&u.Scheme=="https"&&u.Host=="github.com")list.Add(new(tag+(x.GetProperty("prerelease").GetBoolean()?" [pré-release]":""),url));}Releases.ItemsSource=list;Write($"{list.Count} releases encontradas.");}catch(Exception ex){Write(ex.Message);}}
+ async void Fetch(object sender,RoutedEventArgs e)=>await RefreshCatalog();
+ async Task RefreshCatalog(){
+ if(refreshing)return;refreshing=true;Releases.ItemsSource=null;
+ try{
+ var list=new List<Release>();
+ foreach(var r in Repo.Text.Split(new[]{'\r','\n'},StringSplitOptions.RemoveEmptyEntries|StringSplitOptions.TrimEntries).Distinct()){
+ if(!Regex.IsMatch(r,@"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")){Write("Repositório inválido.");continue;}
+ try{using var response=await http.GetAsync("https://api.github.com/repos/"+r+"/releases/latest");response.EnsureSuccessStatusCode();using var doc=JsonDocument.Parse(await response.Content.ReadAsStringAsync());var x=doc.RootElement;
+ var tag=x.GetProperty("tag_name").GetString()??"?";var url=x.GetProperty("html_url").GetString()??"";
+ if(!x.GetProperty("prerelease").GetBoolean()&&!x.GetProperty("draft").GetBoolean()&&Uri.TryCreate(url,UriKind.Absolute,out var u)&&u.Scheme=="https"&&u.Host=="github.com")list.Add(new(r+" — "+tag,url));
+ }catch(HttpRequestException){Write("Não foi possível sincronizar "+r);}
+ }
+ Releases.ItemsSource=list;Write($"Catálogo sincronizado: {list.Count} releases estáveis.");
+ }finally{refreshing=false;}}
  void OpenRelease(object sender,RoutedEventArgs e){try{if(Releases.SelectedItem is Release r)Process.Start(new ProcessStartInfo(r.Url){UseShellExecute=true});}catch(Exception ex){Write(ex.Message);}}
 
  record Backup(string Vin,Vehicle Profile,string Password,string KeyPassphrase,string PrivateKey,string PublicKey,string Repository);
@@ -43,4 +58,23 @@ public partial class MainWindow : Window
  Restored.Text="Perfil e credenciais recuperados. A exportação da chave privada ainda não está disponível.";Write("Backup autenticado e perfil recuperado.");
  }catch(Exception){Write("Não foi possível recuperar o backup: password, formato ou integridade inválidos.");}finally{if(payload!=null)System.Security.Cryptography.CryptographicOperations.ZeroMemory(payload);MasterPassword.Clear();}}
 
+
+ byte[] BuildCloudArchive(){
+ var vin=Vin.Text.Trim().ToUpperInvariant();if(!Regex.IsMatch(vin,@"^[A-HJ-NPR-Z0-9]{17}$"))throw new InvalidOperationException("VIN inválido.");
+ var v=Current();var key=File.Exists(v.Key)?File.ReadAllText(v.Key):"";var pub=File.Exists(v.Key+".pub")?File.ReadAllText(v.Key+".pub"):"";
+ var b=new Backup(vin,v with{Key=""},SshPassword.Password,KeyPassword.Password,key,pub,Repo.Text);
+ var payload=JsonSerializer.SerializeToUtf8Bytes(b);
+ try{using var stream=new MemoryStream();VaultArchive.Export(stream,payload,MasterPassword.Password);return stream.ToArray();}finally{System.Security.Cryptography.CryptographicOperations.ZeroMemory(payload);}
+ }
+ async void UploadCloud(object sender,RoutedEventArgs e){var button=(Button)sender;button.IsEnabled=false;try{var bytes=BuildCloudArchive();var id=await CloudVault.Upload(CloudRepo.Text.Trim(),CloudToken.Password,bytes);Write("Backup remoto criado: "+id);}catch(Exception){Write("Falha ao criar backup remoto. Verifique VIN, password mestra, token e repositório privado.");}finally{button.IsEnabled=true;MasterPassword.Clear();}}
+ async void ListCloud(object sender,RoutedEventArgs e){try{CloudBackups.ItemsSource=await CloudVault.List(CloudRepo.Text.Trim(),CloudToken.Password);Write("Lista remota atualizada.");}catch(Exception){Write("Falha ao consultar o Vault privado.");}}
+ async void RestoreCloud(object sender,RoutedEventArgs e){byte[]? payload=null;try{
+ if(CloudBackups.SelectedItem is not string id)return;
+ var bytes=await CloudVault.Download(CloudRepo.Text.Trim(),CloudToken.Password,id);
+ using var stream=new MemoryStream(bytes);payload=VaultArchive.Import(stream,MasterPassword.Password);
+ var b=JsonSerializer.Deserialize<Backup>(payload)??throw new InvalidDataException();
+ if(!Regex.IsMatch(b.Vin,@"^[A-HJ-NPR-Z0-9]{17}$"))throw new InvalidDataException();
+ Vin.Text=b.Vin;Profile.Text=b.Profile.Name;Host.Text=b.Profile.Host;User.Text=b.Profile.User;Platform.SelectedIndex=b.Profile.Platform=="ID7"?0:b.Profile.Platform=="ID8"?1:2;Key.Clear();SshPassword.Password=b.Password;KeyPassword.Password=b.KeyPassphrase;Repo.Text=b.Repository;
+ Restored.Text="Perfil remoto recuperado. A restauração da chave privada ainda não está disponível.";Write("Backup remoto autenticado.");
+ }catch(Exception){Write("Falha ao recuperar backup remoto.");}finally{if(payload!=null)System.Security.Cryptography.CryptographicOperations.ZeroMemory(payload);MasterPassword.Clear();}}
 }
