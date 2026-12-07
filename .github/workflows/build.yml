@@ -29,6 +29,20 @@ jobs:
           & $iscc installer/M_Hub.iss
           if ($LASTEXITCODE -ne 0) { throw "Installer compilation failed" }
           if (!(Test-Path dist/M_Hub_Setup_x64.exe)) { throw "Installer missing" }
+      - name: Smoke test installer and uninstaller
+        shell: pwsh
+        run: |
+          $target = Join-Path $env:RUNNER_TEMP 'M_Hub-install-smoke'
+          $log = Join-Path $env:RUNNER_TEMP 'M_Hub-install.log'
+          $setup = (Resolve-Path dist/M_Hub_Setup_x64.exe).Path
+          $proc = Start-Process -FilePath $setup -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /DIR=`"$target`" /LOG=`"$log`"" -Wait -PassThru
+          if ($proc.ExitCode -ne 0) { throw "Installer exit code: $($proc.ExitCode)" }
+          if (!(Test-Path (Join-Path $target 'M_Hub.exe'))) { throw 'Installed executable missing' }
+          $uninstaller = Join-Path $target 'unins000.exe'
+          if (!(Test-Path $uninstaller)) { throw 'Uninstaller missing' }
+          $proc = Start-Process -FilePath $uninstaller -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART' -Wait -PassThru
+          if ($proc.ExitCode -ne 0) { throw "Uninstaller exit code: $($proc.ExitCode)" }
+          if (Test-Path (Join-Path $target 'M_Hub.exe')) { throw 'Executable remains after uninstall' }
       - name: Package portable and checksums
         shell: pwsh
         run: |
