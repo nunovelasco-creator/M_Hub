@@ -4,17 +4,18 @@ Gestor de aplicações BMW iDrive 7 e 8 em desenvolvimento. A compatibilidade f�
 
 ## Instalação da versão de avaliação (Windows 10/11 x64)
 
-1. Inicie sessão no GitHub e abra [Windows build n.º 15](https://github.com/nunovelasco-creator/M_Hub/actions/runs/47767076072).
-2. Descarregue o artefacto `M_Hub-win-x64` e extraia todo o ZIP para uma pasta local dedicada.
-3. Execute `M_Hub.exe` na pasta extraída. A compilação é autónoma (self-contained); não é necessário instalar o runtime .NET separadamente.
-4. Para esta avaliação, utilize apenas perfis e credenciais sintéticos, sem ligação ao veículo.
+1. Inicie sessão no GitHub e abra [Windows build n.º 18](https://github.com/nunovelasco-creator/M_Hub/actions/runs/47804774141).
+2. Descarregue o [artefacto M_Hub-preview-packages](https://github.com/nunovelasco-creator/M_Hub/actions/runs/47804774141/artifacts/16052699026) e extraia o ZIP.
+3. Antes de executar o instalador ou extrair a versão portátil, compare os hashes SHA256 dos ficheiros com o manifesto incluído (`Get-FileHash -Algorithm SHA256 -LiteralPath .\M_Hub_Setup_x64.exe`). A compilação é autónoma, sem necessidade de instalar .NET separadamente.
+4. Execute o instalador de avaliação ou o M_Hub.exe da versão portátil extraída. Utilize apenas perfis e credenciais sintéticos, sem ligação ao veículo.
+5. Para remover a versão instalada, utilize Definições > Aplicações do Windows. Não elimine dados de perfil sem confirmar a existência de um backup recuperável.
 
 ## Validação e segurança
 
-A compilação n.º 15 e os testes smoke de integridade do Vault terminaram com sucesso. Estes testes não comprovam a recuperação integral de chaves SSH, as permissões efetivas em todas as versões do Windows ou a compatibilidade ID7/ID8 em veículos reais.
+A compilação n.º 18 e os testes smoke de integridade do Vault terminaram com sucesso. Estes testes não comprovam a recuperação integral de chaves SSH, as permissões efetivas em todas as versões do Windows ou a compatibilidade ID7/ID8 em veículos reais.
 
 Não publique passwords, chaves privadas ou backups em claro. A sincronização de backups exige um repositório privado cuja visibilidade tenha sido verificada e arquivos autenticados e encriptados. Não utilize a versão de avaliação para modificar aplicações num veículo.
 
 ## Estado da entrega
 
-O pacote portátil de avaliação está disponível. O instalador Setup, os manuais finais, os testes de recuperação integral e a validação física continuam pendentes. Consulte [GitHub Actions](https://github.com/nunovelasco-creator/M_Hub/actions) para resultados de compilação.
+A compilação n.º 18 gerou os pacotes de avaliação, incluindo o instalador e os checksums. A instalação e desinstalação efetivas em Windows, os manuais finais, os testes de recuperação integral e a validação física continuam pendentes. Consulte [GitHub Actions](https://github.com/nunovelasco-creator/M_Hub/actions) para resultados de compilação.
