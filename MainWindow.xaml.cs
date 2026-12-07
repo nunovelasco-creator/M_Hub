@@ -24,4 +24,23 @@ public partial class MainWindow : Window
  void Connect(object sender,RoutedEventArgs e){try{var v=Current();if(!Regex.IsMatch(v.Host,@"^[A-Za-z0-9][A-Za-z0-9.:-]*$")||!Regex.IsMatch(v.User,@"^[A-Za-z0-9_][A-Za-z0-9_.-]*$")||!File.Exists(v.Key))throw new InvalidOperationException("Verifique endereço, utilizador e chave.");Start(OpenSsh("ssh.exe"),"-o","StrictHostKeyChecking=ask","-o","IdentitiesOnly=yes","-i",v.Key,"-l",v.User,"--",v.Host);Write("Sessão iniciada; confirme a fingerprint por um canal independente.");}catch(Exception ex){Write(ex.Message);}}
  async void Fetch(object sender,RoutedEventArgs e){try{var r=Repo.Text.Trim();if(!Regex.IsMatch(r,@"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"))throw new InvalidOperationException("Formato proprietário/nome inválido.");using var response=await http.GetAsync("https://api.github.com/repos/"+r+"/releases?per_page=30");response.EnsureSuccessStatusCode();using var doc=JsonDocument.Parse(await response.Content.ReadAsStringAsync());var list=new List<Release>();foreach(var x in doc.RootElement.EnumerateArray()){var tag=x.GetProperty("tag_name").GetString()??"?";var url=x.GetProperty("html_url").GetString()??"";if(Uri.TryCreate(url,UriKind.Absolute,out var u)&&u.Scheme=="https"&&u.Host=="github.com")list.Add(new(tag+(x.GetProperty("prerelease").GetBoolean()?" [pré-release]":""),url));}Releases.ItemsSource=list;Write($"{list.Count} releases encontradas.");}catch(Exception ex){Write(ex.Message);}}
  void OpenRelease(object sender,RoutedEventArgs e){try{if(Releases.SelectedItem is Release r)Process.Start(new ProcessStartInfo(r.Url){UseShellExecute=true});}catch(Exception ex){Write(ex.Message);}}
+
+ record Backup(string Vin,Vehicle Profile,string Password,string KeyPassphrase,string PrivateKey,string PublicKey,string Repository);
+ void ExportVault(object sender,RoutedEventArgs e){byte[]? payload=null;try{
+ var vin=Vin.Text.Trim().ToUpperInvariant();if(!Regex.IsMatch(vin,@"^[A-HJ-NPR-Z0-9]{17}$"))throw new InvalidOperationException("VIN inválido.");
+ var v=Current();var key=File.Exists(v.Key)?File.ReadAllText(v.Key):"";var pub=File.Exists(v.Key+".pub")?File.ReadAllText(v.Key+".pub"):"";
+ var b=new Backup(vin,v with {Key=""},SshPassword.Password,KeyPassword.Password,key,pub,Repo.Text);
+ var name=Regex.Replace(v.Name,@"[^A-Za-z0-9_-]","_");var d=new SaveFileDialog{Filter="Backup ZIP|*.zip",FileName=$"M_Hub_{vin}_{name}_{DateTime.Now:yyyyMMdd_HHmmss}.zip"};
+ if(d.ShowDialog()!=true)return;payload=JsonSerializer.SerializeToUtf8Bytes(b);
+ using var memory=new MemoryStream();VaultArchive.Export(memory,payload,MasterPassword.Password);File.WriteAllBytes(d.FileName,memory.ToArray());Write("Backup encriptado criado.");
+ }catch(Exception ex){Write(ex.Message);}finally{if(payload!=null)System.Security.Cryptography.CryptographicOperations.ZeroMemory(payload);MasterPassword.Clear();}}
+ void ImportVault(object sender,RoutedEventArgs e){byte[]? payload=null;try{
+ var d=new OpenFileDialog{Filter="Backup ZIP|*.zip"};if(d.ShowDialog()!=true)return;
+ using var stream=File.OpenRead(d.FileName);payload=VaultArchive.Import(stream,MasterPassword.Password);
+ var b=JsonSerializer.Deserialize<Backup>(payload)??throw new InvalidDataException("Backup inválido.");
+ if(!Regex.IsMatch(b.Vin,@"^[A-HJ-NPR-Z0-9]{17}$"))throw new InvalidDataException("VIN inválido.");
+ Vin.Text=b.Vin;Profile.Text=b.Profile.Name;Host.Text=b.Profile.Host;User.Text=b.Profile.User;Platform.SelectedIndex=b.Profile.Platform=="ID7"?0:b.Profile.Platform=="ID8"?1:2;Key.Clear();SshPassword.Password=b.Password;KeyPassword.Password=b.KeyPassphrase;Repo.Text=b.Repository;
+ Restored.Text="Perfil e credenciais recuperados. A exportação da chave privada ainda não está disponível.";Write("Backup autenticado e perfil recuperado.");
+ }catch(Exception){Write("Não foi possível recuperar o backup: password, formato ou integridade inválidos.");}finally{if(payload!=null)System.Security.Cryptography.CryptographicOperations.ZeroMemory(payload);MasterPassword.Clear();}}
+
 }
