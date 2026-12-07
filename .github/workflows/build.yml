@@ -21,3 +21,24 @@ jobs:
         with:
           name: M_Hub-win-x64
           path: publish/
+      - name: Build preview installer
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (!(Test-Path $iscc)) { throw "Inno Setup 6 unavailable on runner" }
+          & $iscc installer/M_Hub.iss
+          if ($LASTEXITCODE -ne 0) { throw "Installer compilation failed" }
+          if (!(Test-Path dist/M_Hub_Setup_x64.exe)) { throw "Installer missing" }
+      - name: Package portable and checksums
+        shell: pwsh
+        run: |
+          Compress-Archive -Path publish/* -DestinationPath dist/M_Hub_Portable.zip
+          Get-ChildItem dist -File | Sort-Object Name | ForEach-Object {
+            $hash = (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+            "$hash  $($_.Name)"
+          } | Set-Content dist/SHA256SUMS.txt -Encoding ascii
+      - uses: actions/upload-artifact@v4
+        with:
+          name: M_Hub-preview-packages
+          path: dist/
+          if-no-files-found: error
