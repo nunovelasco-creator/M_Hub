@@ -13,6 +13,8 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '10.0.x'
+      - name: Vault integrity smoke tests
+        run: dotnet run --project tests/VaultSmoke/VaultSmoke.csproj -c Release
       - run: dotnet restore M_Hub.csproj
       - run: dotnet publish M_Hub.csproj -c Release -r win-x64 --self-contained true -o publish
       - uses: actions/upload-artifact@v4
