@@ -49,13 +49,33 @@ public partial class MainWindow : Window
  if(d.ShowDialog()!=true)return;payload=JsonSerializer.SerializeToUtf8Bytes(b);
  using var memory=new MemoryStream();VaultArchive.Export(memory,payload,MasterPassword.Password);File.WriteAllBytes(d.FileName,memory.ToArray());Write("Backup encriptado criado.");
  }catch(Exception ex){Write(ex.Message);}finally{if(payload!=null)System.Security.Cryptography.CryptographicOperations.ZeroMemory(payload);MasterPassword.Clear();}}
+ void ApplyBackup(Backup b){
+ if(b.Profile is null || b.PrivateKey is null || b.PublicKey is null)throw new InvalidDataException("Backup incompleto.");
+ string key="";
+ if(b.PrivateKey.Length>0){
+ if(!b.PrivateKey.StartsWith("-----BEGIN OPENSSH PRIVATE KEY-----",StringComparison.Ordinal) || b.PrivateKey.Length>1048576)throw new InvalidDataException("Formato de chave não suportado.");
+ var sid=System.Security.Principal.WindowsIdentity.GetCurrent().User??throw new InvalidOperationException();
+ var security=new System.Security.AccessControl.FileSecurity();
+ security.SetOwner(sid);
+ security.SetAccessRuleProtection(true,false);
+ security.AddAccessRule(new System.Security.AccessControl.FileSystemAccessRule(sid,System.Security.AccessControl.FileSystemRights.FullControl,System.Security.AccessControl.AccessControlType.Allow));
+ var dir=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),".ssh");Directory.CreateDirectory(dir);
+ key=Path.Combine(dir,"m_hub_restored_"+Guid.NewGuid().ToString("N"));
+ var bytes=System.Text.Encoding.UTF8.GetBytes(b.PrivateKey);
+ try{
+ using(var stream=System.IO.FileSystemAclExtensions.Create(new FileInfo(key),FileMode.CreateNew,System.Security.AccessControl.FileSystemRights.FullControl,FileShare.None,4096,FileOptions.None,security)){stream.Write(bytes);stream.Flush(true);}
+ }catch{try{File.Delete(key);}catch{}throw;}
+ finally{System.Security.Cryptography.CryptographicOperations.ZeroMemory(bytes);}
+ }
+ Vin.Text=b.Vin;Profile.Text=b.Profile.Name;Host.Text=b.Profile.Host;User.Text=b.Profile.User;Platform.SelectedIndex=b.Profile.Platform=="ID7"?0:b.Profile.Platform=="ID8"?1:2;Key.Text=key;SshPassword.Password=b.Password;KeyPassword.Password=b.KeyPassphrase;Repo.Text=b.Repository;
+ }
  void ImportVault(object sender,RoutedEventArgs e){byte[]? payload=null;try{
  var d=new OpenFileDialog{Filter="Backup ZIP|*.zip"};if(d.ShowDialog()!=true)return;
  using var stream=File.OpenRead(d.FileName);payload=VaultArchive.Import(stream,MasterPassword.Password);
  var b=JsonSerializer.Deserialize<Backup>(payload)??throw new InvalidDataException("Backup inválido.");
  if(!Regex.IsMatch(b.Vin,@"^[A-HJ-NPR-Z0-9]{17}$"))throw new InvalidDataException("VIN inválido.");
- Vin.Text=b.Vin;Profile.Text=b.Profile.Name;Host.Text=b.Profile.Host;User.Text=b.Profile.User;Platform.SelectedIndex=b.Profile.Platform=="ID7"?0:b.Profile.Platform=="ID8"?1:2;Key.Clear();SshPassword.Password=b.Password;KeyPassword.Password=b.KeyPassphrase;Repo.Text=b.Repository;
- Restored.Text="Perfil e credenciais recuperados. A exportação da chave privada ainda não está disponível.";Write("Backup autenticado e perfil recuperado.");
+ ApplyBackup(b);
+ Restored.Text="Perfil e credenciais recuperados.";Write("Backup autenticado e perfil recuperado.");
  }catch(Exception){Write("Não foi possível recuperar o backup: password, formato ou integridade inválidos.");}finally{if(payload!=null)System.Security.Cryptography.CryptographicOperations.ZeroMemory(payload);MasterPassword.Clear();}}
 
 
@@ -74,7 +94,7 @@ public partial class MainWindow : Window
  using var stream=new MemoryStream(bytes);payload=VaultArchive.Import(stream,MasterPassword.Password);
  var b=JsonSerializer.Deserialize<Backup>(payload)??throw new InvalidDataException();
  if(!Regex.IsMatch(b.Vin,@"^[A-HJ-NPR-Z0-9]{17}$"))throw new InvalidDataException();
- Vin.Text=b.Vin;Profile.Text=b.Profile.Name;Host.Text=b.Profile.Host;User.Text=b.Profile.User;Platform.SelectedIndex=b.Profile.Platform=="ID7"?0:b.Profile.Platform=="ID8"?1:2;Key.Clear();SshPassword.Password=b.Password;KeyPassword.Password=b.KeyPassphrase;Repo.Text=b.Repository;
- Restored.Text="Perfil remoto recuperado. A restauração da chave privada ainda não está disponível.";Write("Backup remoto autenticado.");
+ ApplyBackup(b);
+ Restored.Text="Perfil remoto e credenciais recuperados.";Write("Backup remoto autenticado.");
  }catch(Exception){Write("Falha ao recuperar backup remoto.");}finally{if(payload!=null)System.Security.Cryptography.CryptographicOperations.ZeroMemory(payload);MasterPassword.Clear();}}
 }
