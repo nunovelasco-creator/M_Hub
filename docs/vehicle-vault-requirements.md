@@ -1,0 +1,11 @@
+# Vehicle vault and repository synchronization
+
+Status: requirements, not implemented.
+
+- Separate public M_Hub source repository from a user-configurable private vault repository (suggested M_Hub_Vault). Verify private visibility before every upload; fail closed if verification fails.
+- Store per-VIN profiles, custom names, authorized SSH host/port/user/password, private and public keys, key passphrase, verified host fingerprints, firmware metadata, installed versions, repository references and redacted intervention logs.
+- Local secret storage protected with Windows DPAPI. Portable backups encrypted locally using authenticated AES-256-GCM and a password-derived key with a random salt and strong versioned KDF parameters. Never upload plaintext credentials, recovery passwords, tokens or private keys. Encrypt the entire payload including VIN and names; use opaque filenames remotely. Local export may use VIN and chosen name with a privacy warning.
+- Provide manual export/import ZIP, optional automatic encrypted backup after successful installation/update/downgrade, and private repository sync. Validate archive integrity, schema, paths and identity before restore. Never automatically trust a changed SSH host key. Restored credentials may no longer be valid.
+- Use scoped GitHub authentication stored in the OS credential vault, never in the backup or logs. Do not send secrets to the public source repository. Warn that private Git history retains uploaded objects and that losing the recovery password prevents decryption. Retain independent offline backup.
+- Synchronize configured trusted repository catalogs on startup, periodically while open, and before install. Resolve latest compatible stable version, distinguish prereleases, handle API failures/rate limits, verify package integrity and provenance; do not silently install stale or incompatible packages. Installation and downgrade remain explicit user actions.
+- Maintain separate ID7/ID8 adapters; no compatibility assertions without validation. Use authorized SSH access only. Test encryption/restore round-trip on another Windows machine, incorrect passwords, tampering, private repository verification, secret redaction, failed network requests and host fingerprint mismatch before release.
