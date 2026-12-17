@@ -11,26 +11,27 @@ O catálogo atual prevalece sobre este registo datado. A inclusão no catálogo 
 <!-- M-DISTRIBUTION:END -->
 
 <!-- M-DOCS:BEGIN -->
-## Estado atual / Current status
+## Current status
 
-> Secção gerada automaticamente a partir do código, releases e catálogo. Não implica validação física no MGU. As secções descritivas abaixo mantêm o histórico do projeto.
+> Automatically generated from source, releases and catalog. This does not imply physical MGU validation. The descriptive sections below preserve project history.
 
-- **Última alteração na main:** [8778c11d](https://github.com/nunovelasco-creator/M_Hub/commit/8778c11d311a7a947976b12b3b652efdcf9ba430) — 2026-12-17
-- **Código e histórico:** [Commits](https://github.com/nunovelasco-creator/M_Hub/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_Hub/releases) · [Testes / Actions](https://github.com/nunovelasco-creator/M_Hub/actions)
+- **Latest change on main:** [a19b3ae5](https://github.com/nunovelasco-creator/M_Hub/commit/a19b3ae5c651d85f4b25c8fbd3ca1e7d36515158) — 2026-12-17
+- **Code and history:** [Commits](https://github.com/nunovelasco-creator/M_Hub/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_Hub/releases) · [Tests / Actions](https://github.com/nunovelasco-creator/M_Hub/actions)
 
-### Versões no código / Source versions
+### Source versions
 
-| Componente | Versão | Fonte |
+| Component | Version | Source |
 |---|---|---|
-| M&#95;Hub | 0.2.0 | [Manifesto](https://github.com/nunovelasco-creator/M_Hub/blob/main/M_Hub.csproj) |
+| M&#95;Hub | 0.2.0 | [Manifest](https://github.com/nunovelasco-creator/M_Hub/blob/main/M_Hub.csproj) |
 
-### Publicações recentes / Recent releases
+### Recent releases
 
-Ainda não há releases versionadas publicadas neste repositório.
-- [Consultar versões efetivamente disponíveis na M_STORE](https://github.com/nunovelasco-creator/M_STORE#estado-atual--current-status)
+No versioned releases have been published in this repository yet.
+- [See versions actually available in M_STORE](https://github.com/nunovelasco-creator/M_STORE#current-status)
 
-### Histórico recente / Recent changes
+### Recent changes
 
+- [a19b3ae5](https://github.com/nunovelasco-creator/M_Hub/commit/a19b3ae5c651d85f4b25c8fbd3ca1e7d36515158) · 2026-12-17 — docs: use English-only README content and templates
 - [8778c11d](https://github.com/nunovelasco-creator/M_Hub/commit/8778c11d311a7a947976b12b3b652efdcf9ba430) · 2026-12-17 — docs: record verified M&#95;STORE distribution status
 - [b36cc03b](https://github.com/nunovelasco-creator/M_Hub/commit/b36cc03b6b7ddeeafd60c86391db5dc96ca8f3fc) · 2026-12-16 — Automate README status and project homepage after changes and releases
 - [78cc79db](https://github.com/nunovelasco-creator/M_Hub/commit/78cc79dbf32a4e643b5235e49fc5aa53334d8076) · 2026-12-08 — docs: reference verified Windows preview build 21 and current artifact
@@ -38,7 +39,6 @@ Ainda não há releases versionadas publicadas neste repositório.
 - [a7682731](https://github.com/nunovelasco-creator/M_Hub/commit/a7682731450cda5bcb3875dc5c7877bd5aad84f3) · 2026-12-07 — CI: smoke test actual preview installation and removal before packaging
 - [6aa7304e](https://github.com/nunovelasco-creator/M_Hub/commit/6aa7304e8f442ba986ee30e8d94da32cbfcb3f40) · 2026-12-07 — Document successful preview installer build and checksum verification
 - [6b5db3f7](https://github.com/nunovelasco-creator/M_Hub/commit/6b5db3f7cb500294c04a78989d20bcfab7604e02) · 2026-12-07 — Package preview installer and portable ZIP with SHA256 manifest
-- [a6066519](https://github.com/nunovelasco-creator/M_Hub/commit/a6066519259325005c198f0314c3be97d0167eaf) · 2026-12-07 — Add per-user Windows x64 preview installer definition
 
 <!-- M-DOCS:END -->
 
