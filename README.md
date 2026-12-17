@@ -1,13 +1,13 @@
 # M_Hub Manager
 
 <!-- M-DISTRIBUTION:BEGIN -->
-## Distribuição M_STORE / M_STORE distribution
+## M_STORE distribution
 
-**Estado verificado em 17-12-2026:** Gestor Windows, fora do catálogo de instalação MGU. Consultar os artefactos de avaliação e respetivas limitações abaixo.
+**Status checked on 2026-12-17:** Windows application manager, not an MGU catalog app. See the preview artifacts and limitations below.
 
-[Catálogo atual](https://github.com/nunovelasco-creator/M_STORE/blob/main/catalog.json) · [Estado da sincronização](https://github.com/nunovelasco-creator/M_STORE/blob/main/status.json) · [Política de integração e documentação](https://github.com/nunovelasco-creator/M_STORE/blob/main/UPSTREAM_POLICY.md)
+[Current catalog](https://github.com/nunovelasco-creator/M_STORE/blob/main/catalog.json) · [Sync status](https://github.com/nunovelasco-creator/M_STORE/blob/main/status.json) · [Integration policy](https://github.com/nunovelasco-creator/M_STORE/blob/main/UPSTREAM_POLICY.md)
 
-O catálogo atual prevalece sobre este registo datado. A inclusão no catálogo não constitui validação física no MGU.
+The live catalog takes precedence over this dated snapshot. Catalog inclusion does not establish physical MGU validation.
 <!-- M-DISTRIBUTION:END -->
 
 <!-- M-DOCS:BEGIN -->
@@ -42,22 +42,22 @@ No versioned releases have been published in this repository yet.
 
 <!-- M-DOCS:END -->
 
-Gestor de aplicações BMW iDrive 7 e 8 em desenvolvimento. A compatibilidade física ainda não está validada.
+BMW iDrive 7 and 8 application manager in development. Physical compatibility has not yet been validated.
 
-## Instalação da versão de avaliação (Windows 10/11 x64)
+## Installing the preview (Windows 10/11 x64)
 
-1. Inicie sessão no GitHub e abra [Windows build n.º 21](https://github.com/nunovelasco-creator/M_Hub/actions/runs/47836300084).
-2. Descarregue o [artefacto M_Hub-preview-packages](https://github.com/nunovelasco-creator/M_Hub/actions/runs/47836300084/artifacts/16065979553) e extraia o ZIP.
-3. Antes de executar o instalador ou extrair a versão portátil, compare os hashes SHA256 dos ficheiros com o manifesto incluído (`Get-FileHash -Algorithm SHA256 -LiteralPath .\M_Hub_Setup_x64.exe`). A compilação é autónoma, sem necessidade de instalar .NET separadamente.
-4. Execute o instalador de avaliação ou o M_Hub.exe da versão portátil extraída. Utilize apenas perfis e credenciais sintéticos, sem ligação ao veículo.
-5. Para remover a versão instalada, utilize Definições > Aplicações do Windows. Não elimine dados de perfil sem confirmar a existência de um backup recuperável.
+1. Sign in to GitHub and open [Windows build 21](https://github.com/nunovelasco-creator/M_Hub/actions/runs/47836300084).
+2. Download [M_Hub-preview-packages](https://github.com/nunovelasco-creator/M_Hub/actions/runs/47836300084/artifacts/16065979553) and extract the ZIP.
+3. Before running the installer or extracting the portable version, compare SHA-256 hashes with the included manifest (`Get-FileHash -Algorithm SHA256 -LiteralPath .\M_Hub_Setup_x64.exe`). The build is self-contained and does not require a separate .NET installation.
+4. Run the preview installer or the extracted portable M_Hub.exe. Use synthetic profiles and credentials only, without connecting to a vehicle.
+5. Uninstall through Windows Settings > Apps. Do not delete profile data without confirming a recoverable backup exists.
 
-## Validação e segurança
+## Validation and security
 
-A compilação n.º 21 e os testes smoke de integridade do Vault terminaram com sucesso. Estes testes não comprovam a recuperação integral de chaves SSH, as permissões efetivas em todas as versões do Windows ou a compatibilidade ID7/ID8 em veículos reais.
+Build 21 and Vault integrity smoke tests passed. These tests do not establish complete SSH key recovery, effective permissions across all Windows versions, or physical ID7/ID8 compatibility.
 
-Não publique passwords, chaves privadas ou backups em claro. A sincronização de backups exige um repositório privado cuja visibilidade tenha sido verificada e arquivos autenticados e encriptados. Não utilize a versão de avaliação para modificar aplicações num veículo.
+Never publish passwords, private keys or plaintext backups. Backup synchronization requires a verified private repository and authenticated encrypted archives. Do not use the preview to modify vehicle applications.
 
-## Estado da entrega
+## Delivery status
 
-A compilação n.º 21 gerou os pacotes de avaliação, incluindo o instalador e os checksums. O teste automatizado de instalação e desinstalação silenciosas em Windows passou na compilação n.º 21. A validação interativa da interface, os manuais finais, os testes de recuperação integral e a validação física continuam pendentes. Consulte [GitHub Actions](https://github.com/nunovelasco-creator/M_Hub/actions) para resultados de compilação.
+Build 21 produced preview packages, including the installer and checksums, and passed automated silent installation and removal tests. Interactive UI validation, final manuals, full recovery tests and physical validation remain pending. See [GitHub Actions](https://github.com/nunovelasco-creator/M_Hub/actions) for build results.
