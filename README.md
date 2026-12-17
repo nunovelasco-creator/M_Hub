@@ -1,5 +1,15 @@
 # M_Hub Manager
 
+<!-- M-DISTRIBUTION:BEGIN -->
+## Distribuição M_STORE / M_STORE distribution
+
+**Estado verificado em 17-12-2026:** Gestor Windows, fora do catálogo de instalação MGU. Consultar os artefactos de avaliação e respetivas limitações abaixo.
+
+[Catálogo atual](https://github.com/nunovelasco-creator/M_STORE/blob/main/catalog.json) · [Estado da sincronização](https://github.com/nunovelasco-creator/M_STORE/blob/main/status.json) · [Política de integração e documentação](https://github.com/nunovelasco-creator/M_STORE/blob/main/UPSTREAM_POLICY.md)
+
+O catálogo atual prevalece sobre este registo datado. A inclusão no catálogo não constitui validação física no MGU.
+<!-- M-DISTRIBUTION:END -->
+
 <!-- M-DOCS:BEGIN -->
 ## Estado atual / Current status
 
