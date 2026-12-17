@@ -15,7 +15,7 @@ The live catalog takes precedence over this dated snapshot. Catalog inclusion do
 
 > Automatically generated from source, releases and catalog. This does not imply physical MGU validation. The descriptive sections below preserve project history.
 
-- **Latest change on main:** [a19b3ae5](https://github.com/nunovelasco-creator/M_Hub/commit/a19b3ae5c651d85f4b25c8fbd3ca1e7d36515158) — 2026-12-17
+- **Latest change on main:** [0ff0ff1a](https://github.com/nunovelasco-creator/M_Hub/commit/0ff0ff1a3de2875b75f37e689eb7fb5b4645b86f) — 2026-12-17
 - **Code and history:** [Commits](https://github.com/nunovelasco-creator/M_Hub/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_Hub/releases) · [Tests / Actions](https://github.com/nunovelasco-creator/M_Hub/actions)
 
 ### Source versions
@@ -31,6 +31,7 @@ No versioned releases have been published in this repository yet.
 
 ### Recent changes
 
+- [0ff0ff1a](https://github.com/nunovelasco-creator/M_Hub/commit/0ff0ff1a3de2875b75f37e689eb7fb5b4645b86f) · 2026-12-17 — docs: complete English-only README translation
 - [a19b3ae5](https://github.com/nunovelasco-creator/M_Hub/commit/a19b3ae5c651d85f4b25c8fbd3ca1e7d36515158) · 2026-12-17 — docs: use English-only README content and templates
 - [8778c11d](https://github.com/nunovelasco-creator/M_Hub/commit/8778c11d311a7a947976b12b3b652efdcf9ba430) · 2026-12-17 — docs: record verified M&#95;STORE distribution status
 - [b36cc03b](https://github.com/nunovelasco-creator/M_Hub/commit/b36cc03b6b7ddeeafd60c86391db5dc96ca8f3fc) · 2026-12-16 — Automate README status and project homepage after changes and releases
@@ -38,7 +39,6 @@ No versioned releases have been published in this repository yet.
 - [befc3491](https://github.com/nunovelasco-creator/M_Hub/commit/befc3491c1cdae2a0340083fe148c09c7fa5028e) · 2026-12-07 — Document successful Windows installer smoke test and current preview artifact
 - [a7682731](https://github.com/nunovelasco-creator/M_Hub/commit/a7682731450cda5bcb3875dc5c7877bd5aad84f3) · 2026-12-07 — CI: smoke test actual preview installation and removal before packaging
 - [6aa7304e](https://github.com/nunovelasco-creator/M_Hub/commit/6aa7304e8f442ba986ee30e8d94da32cbfcb3f40) · 2026-12-07 — Document successful preview installer build and checksum verification
-- [6b5db3f7](https://github.com/nunovelasco-creator/M_Hub/commit/6b5db3f7cb500294c04a78989d20bcfab7604e02) · 2026-12-07 — Package preview installer and portable ZIP with SHA256 manifest
 
 <!-- M-DOCS:END -->
 
