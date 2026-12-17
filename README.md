@@ -15,7 +15,7 @@ O catálogo atual prevalece sobre este registo datado. A inclusão no catálogo 
 
 > Secção gerada automaticamente a partir do código, releases e catálogo. Não implica validação física no MGU. As secções descritivas abaixo mantêm o histórico do projeto.
 
-- **Última alteração na main:** [b36cc03b](https://github.com/nunovelasco-creator/M_Hub/commit/b36cc03b6b7ddeeafd60c86391db5dc96ca8f3fc) — 2026-12-16
+- **Última alteração na main:** [8778c11d](https://github.com/nunovelasco-creator/M_Hub/commit/8778c11d311a7a947976b12b3b652efdcf9ba430) — 2026-12-17
 - **Código e histórico:** [Commits](https://github.com/nunovelasco-creator/M_Hub/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_Hub/releases) · [Testes / Actions](https://github.com/nunovelasco-creator/M_Hub/actions)
 
 ### Versões no código / Source versions
@@ -31,6 +31,7 @@ Ainda não há releases versionadas publicadas neste repositório.
 
 ### Histórico recente / Recent changes
 
+- [8778c11d](https://github.com/nunovelasco-creator/M_Hub/commit/8778c11d311a7a947976b12b3b652efdcf9ba430) · 2026-12-17 — docs: record verified M&#95;STORE distribution status
 - [b36cc03b](https://github.com/nunovelasco-creator/M_Hub/commit/b36cc03b6b7ddeeafd60c86391db5dc96ca8f3fc) · 2026-12-16 — Automate README status and project homepage after changes and releases
 - [78cc79db](https://github.com/nunovelasco-creator/M_Hub/commit/78cc79dbf32a4e643b5235e49fc5aa53334d8076) · 2026-12-08 — docs: reference verified Windows preview build 21 and current artifact
 - [befc3491](https://github.com/nunovelasco-creator/M_Hub/commit/befc3491c1cdae2a0340083fe148c09c7fa5028e) · 2026-12-07 — Document successful Windows installer smoke test and current preview artifact
@@ -38,7 +39,6 @@ Ainda não há releases versionadas publicadas neste repositório.
 - [6aa7304e](https://github.com/nunovelasco-creator/M_Hub/commit/6aa7304e8f442ba986ee30e8d94da32cbfcb3f40) · 2026-12-07 — Document successful preview installer build and checksum verification
 - [6b5db3f7](https://github.com/nunovelasco-creator/M_Hub/commit/6b5db3f7cb500294c04a78989d20bcfab7604e02) · 2026-12-07 — Package preview installer and portable ZIP with SHA256 manifest
 - [a6066519](https://github.com/nunovelasco-creator/M_Hub/commit/a6066519259325005c198f0314c3be97d0167eaf) · 2026-12-07 — Add per-user Windows x64 preview installer definition
-- [656aaa05](https://github.com/nunovelasco-creator/M_Hub/commit/656aaa05ee1e69cb049fe9a7fda1548248fc4bec) · 2026-12-07 — Document Windows preview installation and validation boundaries
 
 <!-- M-DOCS:END -->
 
