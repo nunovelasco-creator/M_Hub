@@ -1,13 +1,22 @@
 # M_Hub Manager
 
+<!-- M-PROJECT-UPDATE:BEGIN -->
+## Latest project update — 2026-12-18
+
+Windows application manager, not an MGU catalog app. Preview build 21 passed automated silent installation and removal tests; interactive, recovery and physical MGU validation remain pending. No new approved launcher icon was located in this repository.
+
+[Source history](https://github.com/nunovelasco-creator/M_Hub/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_Hub/releases)
+<!-- M-PROJECT-UPDATE:END -->
+
+
 <!-- M-DISTRIBUTION:BEGIN -->
 ## M_STORE distribution
 
-**Status checked on 2026-12-17:** Windows application manager, not an MGU catalog app. See the preview artifacts and limitations below.
+**Status checked on 2026-12-18:** Windows application manager, not an MGU catalog app. See the preview artifacts and limitations below.
 
 [Current catalog](https://github.com/nunovelasco-creator/M_STORE/blob/main/catalog.json) · [Sync status](https://github.com/nunovelasco-creator/M_STORE/blob/main/status.json) · [Integration policy](https://github.com/nunovelasco-creator/M_STORE/blob/main/UPSTREAM_POLICY.md)
 
-The live catalog takes precedence over this dated snapshot. Catalog inclusion does not establish physical MGU validation.
+The live catalog takes precedence over this dated snapshot.
 <!-- M-DISTRIBUTION:END -->
 
 <!-- M-DOCS:BEGIN -->
